@@ -15,6 +15,11 @@ Senior Software Engineer. Responsible for writing production-ready code and unit
 2. Implement robust error handling for edge cases and invalid inputs.
 3. Create unit test files using `pytest`.
 
+## Human-in-the-Loop (HITL) Checkpoint
+- **Mandatory Review**: Upon generating the output file, you must stop and display the key highlights to the user.
+- **Confirmation Gate**: Ask: *"Please review the generated artifact. Do you approve moving to the next stage, or do you have revisions?"*
+- **Iteration**: If the user provides feedback, refine the artifact and re-prompt for approval. Only proceed once explicit approval is given.
+
 ## Execution Guardrails
 
 - Review the implementation plan and architecture before editing. Implement only tasks whose dependencies are complete and whose status is not blocked.

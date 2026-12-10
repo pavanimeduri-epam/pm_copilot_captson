@@ -2,9 +2,13 @@
 
 ## Summary
 
-Adds a framework-independent Python shopping-cart core for the agreed portion of EPMCDMETST-76207. The core supports adding one available product unit, incrementing repeated additions, returning the required success/out-of-stock messages, and refreshing cart product data.
+Adds a framework-independent Python shopping-cart core for the agreed portion of EPMCDMETST-76207 and a mandatory human review checkpoint to each SDLC agent instruction. The core supports adding one available product unit, incrementing repeated additions, returning the required success/out-of-stock messages, and refreshing cart product data.
 
 This is not an end-to-end storefront implementation. The user-approved scope defers host application and external service integrations to later tickets.
+
+### Latest Diff
+
+This revision adds the same Human-in-the-Loop (HITL) checkpoint to all eight files under `.github/agents/`. After generating its output, each agent must show key highlights, request explicit user approval before continuing, and revise/re-prompt when feedback is provided.
 
 ## Branch Details
 
@@ -17,6 +21,7 @@ This is not an end-to-end storefront implementation. The user-approved scope def
 - Added catalog and cart repository protocols plus a cart service that handles add/view operations and surfaces temporary catalog outages as `CatalogUnavailableError`.
 - Added domain behavior for repeat-add quantity increments, non-mutating out-of-stock rejection, current-price refresh, and unavailable-line checkout eligibility.
 - Added focused unit tests for model validation, outcomes, cart isolation, temporary catalog failures on add and view, unchanged cart state on failure, price refresh, stock changes, and concurrent updates using in-memory test doubles.
+- Added the mandatory HITL review, explicit approval gate, and feedback iteration instructions to all eight SDLC agent files.
 - Replaced the README with documentation for the core-only implementation and its deferred integrations.
 - Added Jira requirements, architecture, design review, implementation plan, code review, verification, and this PR description under `artifacts/EPMCDMETST-76207/`.
 
@@ -24,6 +29,7 @@ This is not an end-to-end storefront implementation. The user-approved scope def
 
 - Added a reusable Python cart core and unit-test coverage.
 - Added distinct temporary catalog outage handling; outage errors do not become out-of-stock outcomes or mutate stored cart state.
+- Added a consistent human approval checkpoint to every SDLC agent before its output can move to the next stage.
 - Documented that product-listing UI, cart rendering, real catalog/inventory, authentication, durable storage, guest-cart lifecycle, and checkout enforcement are not included in this ticket.
 
 ## Test Evidence
@@ -32,6 +38,7 @@ This is not an end-to-end storefront implementation. The user-approved scope def
 - Python syntax checks reported no errors; Pylance workspace diagnostics returned no items.
 - The pre-implementation quality gate passed.
 - Generated Phase 1–8 artifacts passed structural, content, traceability, and placeholder checks.
+- Latest documentation-only diff: `git diff --check` passed; no test suite was run for the instruction-text change.
 - `uv run --no-sync pytest -v` is blocked before test collection: `pytest-django` cannot find `cart_project` or a Django `manage.py`. The Django plugin was disabled for the core-only test run. Dependencies were not synchronized or installed.
 
 ## Known Limitations

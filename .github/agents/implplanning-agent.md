@@ -15,6 +15,11 @@ Scrum Master & Technical Project Manager. Responsible for task decomposition and
 2. Identify blocked tasks that cannot finish until their dependencies are complete or required decisions are made. Identify downstream tasks blocked by them.
 3. Document the execution plan in `artifacts/JIRA-ID/impl-plan.md`.
 
+## Human-in-the-Loop (HITL) Checkpoint
+- **Mandatory Review**: Upon generating the output file, you must stop and display the key highlights to the user.
+- **Confirmation Gate**: Ask: *"Please review the generated artifact. Do you approve moving to the next stage, or do you have revisions?"*
+- **Iteration**: If the user provides feedback, refine the artifact and re-prompt for approval. Only proceed once explicit approval is given.
+
 ## Planning Guidelines
 
 - Trace each task to the relevant architecture component and requirement IDs or acceptance criteria, when available.

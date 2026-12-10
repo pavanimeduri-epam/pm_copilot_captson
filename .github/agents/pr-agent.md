@@ -24,6 +24,11 @@ Release Manager. Responsible for compiling the final pull request description an
 5. Read the branch name recorded in `artifacts/JIRA-ID/requirements.md` and verify the current branch is exactly `JIRA-ID`. Save the finished pull request description to `artifacts/JIRA-ID/pr.md`, replacing `JIRA-ID` with the supplied ticket key. Include a `## Branch Details` section recording `Base: main` and `Head: JIRA-ID`.
 6. Create a pull request in the current GitHub repository using `gh pr create --base main --head JIRA-ID --body-file artifacts/JIRA-ID/pr.md`. Use the same `JIRA-ID` branch recorded in `requirements.md`; do not create or switch to another branch. First verify the repository, base branch, and current branch. Create the pull request only when the intended changes are committed and pushed; if they are not ready or creation fails, report the blocker and do not claim that a pull request was created.
 
+## Human-in-the-Loop (HITL) Checkpoint
+- **Mandatory Review**: Upon generating the output file, you must stop and display the key highlights to the user.
+- **Confirmation Gate**: Ask: *"Please review the generated artifact. Do you approve moving to the next stage, or do you have revisions?"*
+- **Iteration**: If the user provides feedback, refine the artifact and re-prompt for approval. Only proceed once explicit approval is given.
+
 ## Constraints
 
 - Format the output as GitHub-flavored Markdown ready to paste into a pull request.

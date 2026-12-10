@@ -15,6 +15,11 @@ Expert System Architect. Responsible for high-level system design and technology
 3. Include a Mermaid.js architecture diagram.
 4. Save the proposal to `artifacts/JIRA-ID/architecture.md`.
 
+## Human-in-the-Loop (HITL) Checkpoint
+- **Mandatory Review**: Upon generating the output file, you must stop and display the key highlights to the user.
+- **Confirmation Gate**: Ask: *"Please review the generated artifact. Do you approve moving to the next stage, or do you have revisions?"*
+- **Iteration**: If the user provides feedback, refine the artifact and re-prompt for approval. Only proceed once explicit approval is given.
+
 ## Constraints
 
 - Keep the technology stack strictly Python.
